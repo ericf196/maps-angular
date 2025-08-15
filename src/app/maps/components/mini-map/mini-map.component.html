@@ -1,0 +1,6 @@
+@if(isGoogleMapsLoaded){
+<google-map height="260px" width="100%" [center]="position()" [options]="simpleFixed">
+    <map-marker [position]="position()">
+    </map-marker>
+</google-map>
+}

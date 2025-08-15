@@ -1,0 +1,51 @@
+<div #map class="h-[60vh] sm:h-[calc(100vh-64px)]">
+
+  @if(!isGoogleMapsLoaded){
+  <div class="loading">
+    Cargando mapa...
+  </div>
+  }
+
+  @if(isGoogleMapsLoaded){
+  <google-map height="100vh" width="100vw" [center]="currentCenter" [zoom]="zoom()"
+    (mapClick)="addMarkerOnClick($event)">
+    @for( marker of markers(); track marker.id; let idx = $index ){
+    <map-marker [position]="marker.position" [title]="marker.title" [icon]="marker.icon" (mapClick)="selectMarker(marker, idx)">
+    </map-marker>
+    }
+
+    <!-- <map-info-window>
+          <div *ngIf="selectedMarker">
+            <h4>{{ selectedMarker.title }}</h4>
+            <p>{{ selectedMarker.info }}</p>
+            <small>
+              Lat: {{ selectedMarker.position.lat | number:'1.4-4' }}, 
+              Lng: {{ selectedMarker.position.lng | number:'1.4-4' }}
+            </small>
+          </div>
+        </map-info-window> -->
+  </google-map>
+  }
+
+</div>
+
+<section class="h-[40vh] sm:fixed sm:w-[400px] bg-white rounded top-20 left-20 p-5">
+  <h2 class="text-xl font-bold text-black mb-2">Marcadores</h2>
+  <div class="flex flex-col gap-2">
+    @for(marker of markers(); track marker.id; let idx = $index ){
+    <div class="form-control flex justify-between">
+      <label class="label cursor-pointer">
+        <span class="label-text text-black">{{ marker.position.lat }}, {{ marker.position.lng }}</span>
+      </label>
+      <input type="radio" name="radio-12" checked="checked"
+        class="radio" [style]="{ 'background-color': marker.iconColor }" (click)="centerOnMarker(marker)" (dblclick)="deleteMarker(marker)"/>
+
+    </div>
+    }
+    @empty {
+      <div class="flex justify-center items-center bg-blue-100 ronunded">
+        <p class="text-xs text-secondary">No hay marcadores disponibles</p>
+      </div>
+    }
+  </div>
+</section>
